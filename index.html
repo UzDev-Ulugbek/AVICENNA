@@ -1,0 +1,3028 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AVICENNA Private Clinic</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+      :root {
+        --primary: #0b1f3a;
+        --accent: #1a6b72;
+        --gold: #c9a84c;
+        --bg-soft: #f0f4f8;
+        --white: #ffffff;
+        --alert: #e63946;
+
+        --font-head: "Playfair Display", serif;
+        --font-body: "Inter", sans-serif;
+        --font-mono: "JetBrains Mono", monospace;
+
+        --shadow: 0 4px 24px rgba(11, 31, 58, 0.1);
+        --shadow-hover: 0 8px 32px rgba(11, 31, 58, 0.15);
+
+        --radius-card: 12px;
+        --radius-btn: 8px;
+        --radius-pill: 999px;
+
+        --transition: 0.3s ease;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: var(--font-body);
+        color: var(--primary);
+        background-color: var(--bg-soft);
+        overflow-x: hidden;
+        scroll-behavior: smooth;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        ::before,
+        ::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+          scroll-behavior: auto !important;
+        }
+      }
+
+      /* Typography */
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        font-family: var(--font-head);
+      }
+      h1 {
+        font-size: 72px;
+        line-height: 1.1;
+        margin-bottom: 24px;
+        font-weight: 700;
+      }
+      h2 {
+        font-size: 48px;
+        margin-bottom: 16px;
+        font-weight: 600;
+      }
+      h3 {
+        font-size: 24px;
+        margin-bottom: 12px;
+        font-weight: 600;
+      }
+      .data-text {
+        font-family: var(--font-mono);
+      }
+
+      @media (max-width: 768px) {
+        h1 {
+          font-size: 36px;
+          margin-bottom: 16px;
+        }
+        h2 {
+          font-size: 28px;
+          margin-bottom: 12px;
+        }
+        h3 {
+          font-size: 22px;
+        }
+      }
+
+      /* Buttons */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 14px 28px;
+        border-radius: var(--radius-btn);
+        font-family: var(--font-body);
+        font-weight: 500;
+        text-decoration: none;
+        cursor: pointer;
+        transition:
+          transform 0.2s ease,
+          background 0.2s ease,
+          box-shadow 0.2s ease;
+        border: none;
+        font-size: 16px;
+      }
+      .btn:hover {
+        transform: scale(1.03);
+      }
+      .btn-teal {
+        background-color: var(--accent);
+        color: var(--white);
+      }
+      .btn-teal:hover {
+        box-shadow: var(--shadow);
+        filter: brightness(1.1);
+      }
+      .btn-ghost {
+        background: transparent;
+        color: var(--white);
+        border: 2px solid var(--white);
+      }
+      .btn-ghost:hover {
+        background: rgba(255, 255, 255, 0.1);
+      }
+      .btn-full {
+        width: 100%;
+      }
+
+      /* Navigation */
+      .nav-header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 80px;
+        background: rgba(11, 31, 58, 0.85);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        z-index: 1000;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 5%;
+        transition: background var(--transition);
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        color: var(--white);
+        font-family: var(--font-head);
+        font-size: 24px;
+        font-weight: 700;
+        text-decoration: none;
+        cursor: pointer;
+      }
+      .logo svg {
+        fill: var(--gold);
+        width: 32px;
+        height: 32px;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 32px;
+        list-style: none;
+        align-items: center;
+      }
+      .nav-link {
+        color: var(--white);
+        text-decoration: none;
+        font-weight: 500;
+        position: relative;
+        padding-bottom: 4px;
+        opacity: 0.8;
+        transition: opacity var(--transition);
+        cursor: pointer;
+        font-size: 15px;
+      }
+      .nav-link:hover,
+      .nav-link.active {
+        opacity: 1;
+      }
+      .nav-link::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: var(--gold);
+        transition: width var(--transition);
+      }
+      .nav-link.active::after {
+        width: 100%;
+      }
+
+      .hamburger {
+        display: none;
+        flex-direction: column;
+        gap: 6px;
+        cursor: pointer;
+      }
+      .hamburger span {
+        width: 30px;
+        height: 3px;
+        background: var(--white);
+        transition: var(--transition);
+        border-radius: 3px;
+      }
+
+      @media (max-width: 768px) {
+        .nav-links {
+          position: absolute;
+          top: 80px;
+          left: 0;
+          right: 0;
+          background: var(--primary);
+          flex-direction: column;
+          padding: 32px 5%;
+          display: none;
+          box-shadow: var(--shadow);
+          height: calc(100vh - 80px);
+          gap: 24px;
+          align-items: flex-start;
+        }
+        .nav-links.show {
+          display: flex;
+        }
+        .hamburger {
+          display: flex;
+        }
+        .nav-btn {
+          display: none;
+        }
+      }
+
+      /* Layout & Pages */
+      .page {
+        display: none;
+        opacity: 0;
+        transform: translateY(20px);
+        min-height: 100vh;
+      }
+      .page.active {
+        display: block;
+        animation: fadeInPage 0.3s ease forwards;
+      }
+      @keyframes fadeInPage {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      section {
+        padding: 100px 5%;
+        position: relative;
+      }
+      @media (max-width: 768px) {
+        section {
+          padding: 60px 5%;
+        }
+      }
+      .section-light {
+        background: var(--white);
+      }
+      .section-soft {
+        background: var(--bg-soft);
+      }
+      .section-dark {
+        background: var(--primary);
+        color: var(--white);
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Loader */
+      #loader {
+        position: fixed;
+        inset: 0;
+        background: var(--primary);
+        z-index: 9999;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        color: var(--white);
+        transition: opacity 0.5s ease;
+      }
+      #loader svg {
+        width: 64px;
+        height: 64px;
+        fill: var(--gold);
+        animation: spin 2s cubic-bezier(0.68, -0.55, 0.27, 1.55) infinite;
+        margin-bottom: 24px;
+      }
+      @keyframes spin {
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      /* ================= PAGE 1: HOME ================= */
+      .hero {
+        height: 100vh;
+        background:
+          linear-gradient(rgba(11, 31, 58, 0.72), rgba(11, 31, 58, 0.72)),
+          url("https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=1920")
+            center/cover;
+        display: flex;
+        align-items: center;
+        color: var(--white);
+        position: relative;
+        overflow: hidden;
+        padding-top: 80px;
+      }
+      .hero-content {
+        position: relative;
+        z-index: 10;
+        max-width: 800px;
+        padding: 0 5%;
+      }
+      .pill-badge {
+        background: rgba(201, 168, 76, 0.15);
+        border: 1px solid var(--gold);
+        color: var(--gold);
+        padding: 6px 16px;
+        border-radius: var(--radius-pill);
+        font-size: 14px;
+        font-weight: 500;
+        display: inline-flex;
+        margin-bottom: 24px;
+        backdrop-filter: blur(4px);
+      }
+      .hero p.subtitle {
+        font-size: 18px;
+        opacity: 0.8;
+        margin-bottom: 40px;
+        max-width: 600px;
+        line-height: 1.6;
+      }
+      .hero-btns {
+        display: flex;
+        gap: 16px;
+        margin-bottom: 48px;
+      }
+      @media (max-width: 480px) {
+        .hero-btns {
+          flex-direction: column;
+        }
+      }
+
+      .stat-bar {
+        display: flex;
+        gap: 40px;
+        flex-wrap: wrap;
+        border-top: 1px solid rgba(255, 255, 255, 0.2);
+        padding-top: 24px;
+      }
+      .stat-item {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .stat-val {
+        font-family: var(--font-mono);
+        font-size: 24px;
+        font-weight: 700;
+        color: var(--gold);
+      }
+      .stat-label {
+        font-size: 14px;
+        opacity: 0.8;
+      }
+
+      #hero-canvas {
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 50%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 5;
+      }
+      #particles-canvas {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 1;
+      }
+
+      @media (max-width: 1024px) {
+        #hero-canvas {
+          width: 100%;
+          opacity: 0.4;
+        }
+      }
+      @media (max-width: 768px) {
+        .hero {
+          height: auto;
+          min-height: 100vh;
+          padding-bottom: 60px;
+          padding-top: 100px;
+        }
+        .stat-bar {
+          flex-direction: column;
+          gap: 24px;
+        }
+        .hero p.subtitle {
+          font-size: 16px;
+          margin-bottom: 32px;
+        }
+        .pill-badge {
+          font-size: 12px;
+          padding: 4px 12px;
+        }
+      }
+
+      .services-strip {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 24px;
+        margin-top: -60px;
+        position: relative;
+        z-index: 20;
+        padding: 0 5%;
+        margin-bottom: 80px;
+      }
+      @media (max-width: 768px) {
+        .services-strip {
+          display: flex;
+          overflow-x: auto;
+          padding-bottom: 24px;
+          scrollbar-width: none;
+        }
+        .services-strip::-webkit-scrollbar {
+          display: none;
+        }
+        .service-card-preview {
+          min-width: 260px;
+        }
+      }
+      .service-card-preview {
+        background: var(--white);
+        padding: 32px;
+        border-radius: var(--radius-card);
+        box-shadow: var(--shadow);
+        transition: var(--transition);
+        border-top: 4px solid transparent;
+        display: flex;
+        flex-direction: column;
+      }
+      .service-card-preview:hover {
+        border-top-color: var(--gold);
+        transform: translateY(-8px);
+        box-shadow: var(--shadow-hover);
+      }
+      .service-card-preview svg {
+        width: 40px;
+        height: 40px;
+        fill: var(--accent);
+        margin-bottom: 20px;
+      }
+      .service-card-preview h3 {
+        font-size: 20px;
+        margin-bottom: 12px;
+      }
+      .service-card-preview p {
+        opacity: 0.7;
+        font-size: 14px;
+        line-height: 1.5;
+        margin-bottom: 20px;
+        flex-grow: 1;
+      }
+      .service-link {
+        color: var(--accent);
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 14px;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+      }
+      .service-link:hover {
+        color: var(--primary);
+      }
+
+      .testimonials {
+        background: var(--bg-soft);
+        background-image: repeating-linear-gradient(
+          45deg,
+          transparent,
+          transparent 10px,
+          rgba(11, 31, 58, 0.02) 10px,
+          rgba(11, 31, 58, 0.02) 20px
+        );
+        text-align: center;
+      }
+      .test-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 32px;
+        margin-top: 48px;
+        text-align: left;
+      }
+      .test-card {
+        background: var(--white);
+        padding: 32px;
+        border-radius: var(--radius-card);
+        box-shadow: var(--shadow);
+        transition: var(--transition);
+      }
+      .test-card:hover {
+        transform: scale(1.02);
+        box-shadow: var(--shadow-hover);
+      }
+      .test-head {
+        display: flex;
+        gap: 16px;
+        align-items: center;
+        margin-bottom: 20px;
+      }
+      .avatar {
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        background: var(--accent);
+        color: var(--white);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 20px;
+      }
+      .stars {
+        color: var(--gold);
+        letter-spacing: 2px;
+        margin-bottom: 16px;
+        font-size: 18px;
+      }
+      .test-quote {
+        font-style: italic;
+        opacity: 0.8;
+        line-height: 1.6;
+      }
+
+      /* ================= PAGE 2: SERVICES ================= */
+      .page-header {
+        padding: 160px 5% 100px;
+        text-align: center;
+        color: var(--white);
+        position: relative;
+        background:
+          linear-gradient(rgba(11, 31, 58, 0.85), rgba(11, 31, 58, 0.85)),
+          url("https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=1920")
+            center/cover;
+      }
+      .page-header h2 {
+        font-size: 56px;
+      }
+      .page-header p {
+        font-size: 20px;
+        opacity: 0.9;
+        max-width: 700px;
+        margin: 0 auto;
+      }
+      #cross-canvas {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 300px;
+        height: 300px;
+        pointer-events: none;
+        opacity: 0.2;
+      }
+
+      .services-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 24px;
+        padding: 80px 5%;
+        background: var(--bg-soft);
+      }
+      @media (max-width: 1200px) {
+        .services-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+      @media (max-width: 900px) {
+        .services-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (max-width: 600px) {
+        .services-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .service-flip-card {
+        background-color: transparent;
+        height: 320px;
+        perspective: 1000px;
+        cursor: pointer;
+      }
+      .flip-inner {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        text-align: left;
+        transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+        transform-style: preserve-3d;
+        border-radius: var(--radius-card);
+        box-shadow: var(--shadow);
+      }
+      .service-flip-card:hover .flip-inner {
+        transform: rotateY(180deg);
+      }
+      .flip-front,
+      .flip-back {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        -webkit-backface-visibility: hidden;
+        backface-visibility: hidden;
+        border-radius: var(--radius-card);
+        padding: 32px;
+      }
+      .flip-front {
+        background: var(--white);
+        display: flex;
+        flex-direction: column;
+      }
+      .flip-back {
+        transform: rotateY(180deg);
+        background: var(--primary);
+        color: var(--white);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+      }
+      .icon-circle {
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        background: rgba(26, 107, 114, 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 24px;
+      }
+      .icon-circle svg {
+        width: 32px;
+        height: 32px;
+        fill: var(--accent);
+      }
+      .flip-front h3 {
+        font-size: 22px;
+        margin-bottom: 12px;
+      }
+      .flip-front p {
+        opacity: 0.7;
+        font-size: 14px;
+        line-height: 1.5;
+        margin-bottom: 16px;
+        flex-grow: 1;
+      }
+      .service-badge {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        background: var(--bg-soft);
+        color: var(--primary);
+        padding: 6px 12px;
+        border-radius: 6px;
+        margin-top: auto;
+        display: inline-block;
+        width: max-content;
+        font-weight: 700;
+      }
+      .flip-back h4 {
+        color: var(--gold);
+        margin-bottom: 8px;
+        font-size: 24px;
+      }
+      .flip-back p {
+        opacity: 0.8;
+        margin-bottom: 24px;
+      }
+
+      .doctor-strip-container {
+        padding: 80px 5%;
+        background: var(--white);
+        text-align: center;
+      }
+      .doctor-strip {
+        display: flex;
+        overflow-x: auto;
+        gap: 24px;
+        padding-top: 40px;
+        padding-bottom: 20px;
+        scrollbar-width: none;
+      }
+      .doctor-strip::-webkit-scrollbar {
+        display: none;
+      }
+      .doctor-card {
+        min-width: 280px;
+        background: var(--bg-soft);
+        padding: 32px 24px;
+        border-radius: var(--radius-card);
+        transition: var(--transition);
+        text-align: center;
+        border: 1px solid rgba(11, 31, 58, 0.05);
+      }
+      .doctor-card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow);
+        background: var(--white);
+      }
+      .doctor-card .avatar {
+        width: 80px;
+        height: 80px;
+        margin: 0 auto 16px;
+        font-size: 28px;
+        background: var(--primary);
+      }
+      .doctor-card h4 {
+        font-size: 20px;
+        margin-bottom: 4px;
+      }
+      .doctor-card .spec {
+        color: var(--accent);
+        font-weight: 600;
+        font-size: 14px;
+        margin-bottom: 12px;
+      }
+      .doctor-card .exp {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        opacity: 0.6;
+        margin-bottom: 12px;
+      }
+
+      .cta-banner {
+        background: var(--primary);
+        color: var(--white);
+        text-align: center;
+        padding: 80px 5%;
+        border-top: 4px solid var(--gold);
+        position: relative;
+        overflow: hidden;
+      }
+      .cta-banner h2 {
+        position: relative;
+        z-index: 2;
+        margin-bottom: 32px;
+      }
+      .cta-banner .btn {
+        position: relative;
+        z-index: 2;
+      }
+
+      /* ================= PAGE 3: DASHBOARD ================= */
+      .dash-header {
+        background: var(--primary);
+        color: var(--white);
+        padding: 140px 5% 80px;
+        position: relative;
+      }
+      .dash-header .live-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(255, 255, 255, 0.1);
+        padding: 8px 16px;
+        border-radius: var(--radius-pill);
+        font-family: var(--font-mono);
+        font-size: 13px;
+        margin-top: 16px;
+      }
+      .live-dot {
+        width: 8px;
+        height: 8px;
+        background: #4caf50;
+        border-radius: 50%;
+        box-shadow: 0 0 8px #4caf50;
+        animation: blink 2s infinite;
+      }
+      @keyframes blink {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.4;
+        }
+      }
+
+      #globe-canvas {
+        position: absolute;
+        right: 10%;
+        top: 60px;
+        width: 250px;
+        height: 250px;
+      }
+      @media (max-width: 768px) {
+        #globe-canvas {
+          display: none;
+        }
+      }
+
+      .kpi-row {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 24px;
+        margin-top: -50px;
+        padding: 0 5%;
+        position: relative;
+        z-index: 10;
+      }
+      .kpi-card {
+        background: var(--white);
+        padding: 24px;
+        border-radius: var(--radius-card);
+        box-shadow: var(--shadow);
+        border-bottom: 4px solid var(--accent);
+      }
+      .kpi-card:nth-child(2) {
+        border-bottom-color: var(--gold);
+      }
+      .kpi-card:nth-child(3) {
+        border-bottom-color: var(--primary);
+      }
+      .kpi-card:nth-child(4) {
+        border-bottom-color: #4a90e2;
+      }
+      .kpi-label {
+        font-size: 14px;
+        opacity: 0.7;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+      .kpi-num {
+        font-family: var(--font-mono);
+        font-size: 40px;
+        font-weight: 700;
+        color: var(--primary);
+        margin: 12px 0 8px;
+      }
+      .kpi-trend {
+        font-size: 13px;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 4px 8px;
+        border-radius: 4px;
+        background: rgba(46, 125, 50, 0.1);
+        color: #2e7d32;
+      }
+
+      .dash-grid {
+        display: grid;
+        grid-template-columns: 2.5fr 1fr;
+        gap: 32px;
+        padding: 60px 5%;
+      }
+      @media (max-width: 1024px) {
+        .dash-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .dash-header {
+          padding: 100px 5% 40px;
+        }
+        .kpi-row {
+          margin-top: -30px;
+          gap: 16px;
+        }
+        .dash-grid {
+          padding: 40px 5%;
+          gap: 24px;
+        }
+        .chart-card {
+          padding: 16px;
+        }
+        .chart-wrapper {
+          height: 200px;
+        }
+        .activity-feed-card {
+          height: 350px;
+        }
+      }
+
+      .charts-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+      }
+      @media (max-width: 768px) {
+        .charts-container {
+          grid-template-columns: 1fr;
+        }
+      }
+      .chart-card {
+        background: var(--white);
+        padding: 24px;
+        border-radius: var(--radius-card);
+        box-shadow: var(--shadow);
+      }
+      .chart-card h4 {
+        font-size: 16px;
+        margin-bottom: 20px;
+        text-align: center;
+        color: var(--primary);
+      }
+      .chart-wrapper {
+        position: relative;
+        height: 250px;
+        width: 100%;
+      }
+
+      .side-panel {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+      }
+      .activity-feed-card {
+        background: var(--white);
+        padding: 24px;
+        border-radius: var(--radius-card);
+        box-shadow: var(--shadow);
+        display: flex;
+        flex-direction: column;
+        height: 400px;
+      }
+      .activity-feed-card h3 {
+        font-size: 18px;
+        margin-bottom: 20px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid #eee;
+      }
+      .activity-feed {
+        flex-grow: 1;
+        overflow-y: auto;
+        padding-right: 8px;
+        scrollbar-width: thin;
+      }
+      .activity-feed::-webkit-scrollbar {
+        width: 6px;
+      }
+      .activity-feed::-webkit-scrollbar-thumb {
+        background: #ccc;
+        border-radius: 3px;
+      }
+
+      .feed-item {
+        display: flex;
+        gap: 16px;
+        margin-bottom: 20px;
+        font-size: 14px;
+        animation: slideInFeed 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      @keyframes slideInFeed {
+        from {
+          opacity: 0;
+          transform: translateY(-20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .feed-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        margin-top: 5px;
+        flex-shrink: 0;
+      }
+      .feed-content p {
+        line-height: 1.4;
+        margin-bottom: 4px;
+      }
+      .feed-time {
+        opacity: 0.5;
+        font-size: 12px;
+        font-family: var(--font-mono);
+      }
+
+      .tips-widget {
+        background: linear-gradient(135deg, var(--primary), var(--accent));
+        color: var(--white);
+        padding: 32px;
+        border-radius: var(--radius-card);
+        text-align: center;
+        box-shadow: var(--shadow);
+        position: relative;
+        overflow: hidden;
+      }
+      .tips-widget::before {
+        content: '"';
+        position: absolute;
+        top: -20px;
+        left: 10px;
+        font-size: 120px;
+        opacity: 0.1;
+        font-family: var(--font-head);
+      }
+      .tips-widget h4 {
+        font-family: var(--font-head);
+        color: var(--gold);
+        margin-bottom: 20px;
+        font-size: 20px;
+      }
+      .health-tip-text {
+        font-size: 16px;
+        line-height: 1.6;
+        font-style: italic;
+        transition: opacity 0.5s ease;
+        min-height: 80px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      /* ================= PAGE 4: CONTACT ================= */
+      .contact-header {
+        background:
+          linear-gradient(rgba(11, 31, 58, 0.85), rgba(11, 31, 58, 0.85)),
+          url("https://images.unsplash.com/photo-1586773860418-d37222d8fce3?w=1920")
+            center/cover;
+        padding: 160px 5% 100px;
+        position: relative;
+        color: var(--white);
+        text-align: center;
+      }
+      #steth-canvas {
+        position: absolute;
+        right: 10%;
+        top: 50px;
+        width: 350px;
+        height: 350px;
+      }
+      @media (max-width: 1024px) {
+        #steth-canvas {
+          display: none;
+        }
+      }
+
+      .contact-info {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 32px;
+        padding: 48px;
+        background: var(--white);
+        margin-top: -60px;
+        position: relative;
+        border-radius: var(--radius-card);
+        box-shadow: var(--shadow);
+        width: 90%;
+        margin-left: auto;
+        margin-right: auto;
+        z-index: 10;
+      }
+      .info-col {
+        text-align: center;
+        padding: 16px;
+      }
+      .info-col svg {
+        width: 48px;
+        height: 48px;
+        fill: var(--accent);
+        margin-bottom: 20px;
+        background: rgba(26, 107, 114, 0.1);
+        padding: 12px;
+        border-radius: 50%;
+      }
+      .info-col h4 {
+        font-size: 20px;
+        margin-bottom: 12px;
+      }
+      .info-col p {
+        opacity: 0.8;
+        line-height: 1.6;
+        font-size: 15px;
+      }
+
+      .contact-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 48px;
+        padding: 80px 5%;
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+      @media (max-width: 900px) {
+        .contact-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .form-card {
+        background: var(--white);
+        padding: 40px;
+        border-radius: var(--radius-card);
+        box-shadow: var(--shadow);
+      }
+
+      @media (max-width: 768px) {
+        .contact-header {
+          padding: 120px 5% 60px;
+        }
+        .contact-info {
+          padding: 24px;
+          gap: 24px;
+          width: 100%;
+          grid-template-columns: 1fr;
+          margin-top: -30px;
+        }
+        .info-col {
+          border: none !important;
+          padding: 0;
+        }
+        .contact-grid {
+          padding: 40px 5%;
+          gap: 32px;
+        }
+        .form-card {
+          padding: 24px;
+        }
+      }
+      .form-card h3 {
+        margin-bottom: 32px;
+        color: var(--primary);
+        font-size: 28px;
+      }
+      .form-group {
+        margin-bottom: 24px;
+      }
+      .form-group label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 8px;
+        font-size: 14px;
+        color: var(--primary);
+      }
+      .form-control {
+        width: 100%;
+        padding: 14px;
+        border: 1px solid #e0e0e0;
+        border-radius: 8px;
+        font-family: var(--font-body);
+        font-size: 15px;
+        transition:
+          border-color 0.3s,
+          box-shadow 0.3s;
+        background: #fafafa;
+      }
+      .form-control:focus {
+        outline: none;
+        border-color: var(--accent);
+        background: var(--white);
+        box-shadow: 0 0 0 3px rgba(26, 107, 114, 0.1);
+      }
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+      }
+      @media (max-width: 600px) {
+        .form-row {
+          grid-template-columns: 1fr;
+        }
+      }
+      textarea.form-control {
+        resize: vertical;
+        min-height: 120px;
+      }
+
+      .map-placeholder {
+        background: var(--primary);
+        border-radius: var(--radius-card);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        color: var(--white);
+        text-align: center;
+        padding: 40px;
+        position: relative;
+        overflow: hidden;
+        min-height: 500px;
+        box-shadow: var(--shadow);
+      }
+      .map-placeholder::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+        background-size: 40px 40px;
+      }
+      .map-pin {
+        margin-bottom: 20px;
+        z-index: 2;
+        animation: bounce 2s infinite;
+      }
+      .map-pin svg {
+        width: 64px;
+        height: 64px;
+        fill: var(--gold);
+        filter: drop-shadow(0 10px 10px rgba(0, 0, 0, 0.5));
+      }
+      @keyframes bounce {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-15px);
+        }
+      }
+      .map-link {
+        color: var(--white);
+        text-decoration: none;
+        margin-top: 24px;
+        z-index: 2;
+        border: 2px solid var(--gold);
+        padding: 12px 24px;
+        border-radius: var(--radius-btn);
+        font-weight: 600;
+        transition: var(--transition);
+        background: rgba(201, 168, 76, 0.1);
+      }
+      .map-link:hover {
+        background: var(--gold);
+        color: var(--primary);
+      }
+
+      .faq-section {
+        padding: 80px 5%;
+        background: var(--bg-soft);
+      }
+      .faq-container {
+        max-width: 800px;
+        margin: 0 auto;
+      }
+      .faq-container h2 {
+        text-align: center;
+        margin-bottom: 48px;
+      }
+      .faq-item {
+        background: var(--white);
+        margin-bottom: 16px;
+        border-radius: var(--radius-card);
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        overflow: hidden;
+        border: 1px solid transparent;
+        transition: var(--transition);
+      }
+      .faq-item:hover {
+        border-color: rgba(201, 168, 76, 0.5);
+      }
+      .faq-q {
+        padding: 24px;
+        font-weight: 600;
+        font-size: 16px;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: var(--primary);
+      }
+      .faq-q .icon {
+        color: var(--gold);
+        font-size: 24px;
+        transition: transform 0.3s;
+        font-weight: 300;
+      }
+      .faq-a {
+        padding: 0 24px;
+        max-height: 0;
+        opacity: 0;
+        transition: all 0.3s ease;
+        overflow: hidden;
+        line-height: 1.6;
+        color: #555;
+      }
+      .faq-item.active .faq-a {
+        padding: 0 24px 24px;
+        max-height: 300px;
+        opacity: 1;
+      }
+      .faq-item.active .faq-q .icon {
+        transform: rotate(45deg);
+      }
+
+      .emergency-strip {
+        background: var(--alert);
+        color: var(--white);
+        padding: 40px 5%;
+        text-align: center;
+      }
+      .emergency-strip h2 {
+        font-family: var(--font-body);
+        font-size: 32px;
+        font-weight: 700;
+        margin-bottom: 0;
+      }
+      .pulse-text {
+        display: inline-block;
+        animation: pulseGlow 2s infinite;
+        margin-top: 8px;
+        font-family: var(--font-mono);
+        font-size: 40px;
+        font-weight: 700;
+      }
+      @keyframes pulseGlow {
+        0% {
+          opacity: 1;
+          text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+        50% {
+          opacity: 0.8;
+          text-shadow: 0 0 30px rgba(255, 255, 255, 1);
+        }
+        100% {
+          opacity: 1;
+          text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+      }
+      @media (max-width: 768px) {
+        .emergency-strip h2 {
+          font-size: 24px;
+        }
+        .pulse-text {
+          font-size: 28px;
+        }
+      }
+
+      /* ================= GLOBALS & FOOTER ================= */
+      footer {
+        background: var(--primary);
+        color: var(--white);
+        padding: 80px 5% 24px;
+      }
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1.5fr;
+        gap: 60px;
+        margin-bottom: 60px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        padding-bottom: 60px;
+      }
+      @media (max-width: 768px) {
+        .footer-grid {
+          grid-template-columns: 1fr;
+          gap: 40px;
+        }
+      }
+      .footer-col .logo {
+        margin-bottom: 24px;
+      }
+      .footer-col p.desc {
+        opacity: 0.7;
+        line-height: 1.6;
+        max-width: 300px;
+      }
+      .footer-col h4 {
+        font-family: var(--font-head);
+        color: var(--gold);
+        margin-bottom: 24px;
+        font-size: 20px;
+      }
+      .footer-col ul {
+        list-style: none;
+      }
+      .footer-col ul li {
+        margin-bottom: 16px;
+      }
+      .footer-col ul li a {
+        color: var(--white);
+        opacity: 0.7;
+        text-decoration: none;
+        transition: var(--transition);
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .footer-col ul li a:hover {
+        opacity: 1;
+        color: var(--gold);
+        padding-left: 5px;
+      }
+      .social-links {
+        display: flex;
+        gap: 16px;
+        margin-top: 24px;
+      }
+      .social-links a {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: var(--transition);
+      }
+      .social-links a:hover {
+        background: var(--accent);
+        transform: translateY(-3px);
+      }
+      .social-links svg {
+        width: 20px;
+        height: 20px;
+        fill: var(--white);
+      }
+      .footer-bottom {
+        text-align: center;
+        opacity: 0.5;
+        font-size: 14px;
+        font-family: var(--font-mono);
+      }
+
+      .toast {
+        position: fixed;
+        bottom: -100px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #2e7d32;
+        color: white;
+        padding: 16px 32px;
+        border-radius: var(--radius-pill);
+        z-index: 2000;
+        transition: bottom 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        font-weight: 500;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .toast.show {
+        bottom: 40px;
+      }
+
+      #btn-top {
+        position: fixed;
+        bottom: 40px;
+        right: 40px;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background: var(--gold);
+        color: var(--primary);
+        border: none;
+        font-size: 24px;
+        cursor: pointer;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 1000;
+        box-shadow: 0 4px 15px rgba(201, 168, 76, 0.4);
+        transition: transform 0.3s;
+      }
+      #btn-top:hover {
+        transform: translateY(-5px) scale(1.05);
+      }
+
+      .cookie-banner {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: rgba(11, 31, 58, 0.95);
+        backdrop-filter: blur(10px);
+        color: var(--white);
+        padding: 20px 5%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        z-index: 1500;
+        box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.2);
+        transition: transform 0.5s ease;
+      }
+      .cookie-banner.hidden {
+        transform: translateY(100%);
+      }
+      .cookie-text {
+        font-size: 14px;
+        opacity: 0.9;
+      }
+      @media (max-width: 768px) {
+        .cookie-banner {
+          flex-direction: column;
+          gap: 16px;
+          text-align: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Loading Screen -->
+    <div id="loader">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path
+          d="M13 2H11V8L5.5 4.8L4.5 6.5L10 9.7V11H4V13H10V14.3L4.5 17.5L5.5 19.2L11 16V22H13V16L18.5 19.2L19.5 17.5L14 14.3V13H20V11H14V9.7L19.5 6.5L18.5 4.8L13 8V2Z"
+        />
+      </svg>
+      <h2 style="font-family: var(--font-head); letter-spacing: 2px">
+        AVICENNA
+      </h2>
+    </div>
+
+    <!-- Navigation -->
+    <header class="nav-header">
+      <a class="logo" onclick="navigate('home')">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M13 2H11V8L5.5 4.8L4.5 6.5L10 9.7V11H4V13H10V14.3L4.5 17.5L5.5 19.2L11 16V22H13V16L18.5 19.2L19.5 17.5L14 14.3V13H20V11H14V9.7L19.5 6.5L18.5 4.8L13 8V2Z"
+          />
+        </svg>
+        AVICENNA
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a class="nav-link active" onclick="navigate('home')">Home</a></li>
+        <li><a class="nav-link" onclick="navigate('services')">Services</a></li>
+        <li>
+          <a class="nav-link" onclick="navigate('dashboard')">Dashboard</a>
+        </li>
+        <li><a class="nav-link" onclick="navigate('contact')">Contact</a></li>
+        <li class="nav-btn">
+          <a
+            class="btn btn-teal"
+            style="padding: 8px 20px; border-radius: 999px"
+            onclick="navigate('contact')"
+            >Book Now</a
+          >
+        </li>
+      </ul>
+      <div class="hamburger" onclick="toggleMobileNav()">
+        <span></span><span></span><span></span>
+      </div>
+    </header>
+
+    <main>
+      <!-- ================= PAGE 1: HOME ================= -->
+      <section id="home" class="page active" style="padding: 0">
+        <div class="hero">
+          <canvas id="particles-canvas"></canvas>
+          <div id="hero-canvas"></div>
+          <div class="hero-content">
+            <div class="pill-badge">✦ Est. 2008 · Tashkent, Uzbekistan</div>
+            <h1 class="reveal">Where Ancient Wisdom Meets Modern Medicine</h1>
+            <p class="subtitle reveal" style="transition-delay: 0.1s">
+              AVICENNA Private Clinic combines centuries of medical heritage
+              with cutting-edge diagnostics and compassionate care.
+            </p>
+            <div class="hero-btns reveal" style="transition-delay: 0.2s">
+              <button class="btn btn-teal" onclick="navigate('contact')">
+                Book Appointment
+              </button>
+              <button class="btn btn-ghost" onclick="navigate('services')">
+                Our Services
+              </button>
+            </div>
+            <div class="stat-bar reveal" style="transition-delay: 0.3s">
+              <div class="stat-item">
+                <span class="stat-val">14,000+</span>
+                <span class="stat-label">Patients Treated</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-val">98.6%</span>
+                <span class="stat-label">Satisfaction Rate</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-val">47</span>
+                <span class="stat-label">Specialist Physicians</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="services-strip reveal">
+          <div class="service-card-preview">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
+              />
+            </svg>
+            <h3>Cardiology</h3>
+            <p>
+              Advanced heart disease diagnosis, ECG, echocardiography, and
+              personalized treatment plans.
+            </p>
+            <a class="service-link" onclick="navigate('services')"
+              >Explore <span style="font-size: 18px">&rarr;</span></a
+            >
+          </div>
+          <div class="service-card-preview">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9-4.03-9-9-9zm0 16c-3.86 0-7-3.14-7-7s3.14-7 7-7 7 3.14 7 7-3.14 7-7 7zm1-11h-2v4H8v2h3v3h2v-3h3v-2h-3V8z"
+              />
+            </svg>
+            <h3>Neurology</h3>
+            <p>
+              Comprehensive care for brain and nervous system disorders.
+              State-of-the-art EEG and MRI analysis.
+            </p>
+            <a class="service-link" onclick="navigate('services')"
+              >Explore <span style="font-size: 18px">&rarr;</span></a
+            >
+          </div>
+          <div class="service-card-preview">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 9h-2V7h-2v5H6v2h2v5h2v-5h2v-2z"
+              />
+            </svg>
+            <h3>Diagnostics</h3>
+            <p>
+              Full blood panel, advanced imaging including MRI, CT, and digital
+              X-ray with rapid results.
+            </p>
+            <a class="service-link" onclick="navigate('services')"
+              >Explore <span style="font-size: 18px">&rarr;</span></a
+            >
+          </div>
+        </div>
+
+        <section class="testimonials">
+          <div
+            style="text-align: center; max-width: 600px; margin: 0 auto"
+            class="reveal"
+          >
+            <h2 style="color: var(--primary)">Voices of Our Patients</h2>
+            <p style="opacity: 0.7">
+              Real stories from those who entrusted their health to AVICENNA.
+            </p>
+          </div>
+          <div class="test-grid">
+            <div class="test-card reveal" style="transition-delay: 0.1s">
+              <div class="test-head">
+                <div class="avatar">NT</div>
+                <div>
+                  <h4 style="font-family: var(--font-body); font-weight: 600">
+                    Nodira T.
+                  </h4>
+                  <span
+                    style="
+                      font-size: 13px;
+                      color: var(--accent);
+                      font-weight: 500;
+                    "
+                    >Cardiology Patient</span
+                  >
+                </div>
+              </div>
+              <div class="stars">★★★★★</div>
+              <p class="test-quote">
+                "The level of care I received from Dr. Nazarov was exceptional.
+                The facility is pristine and the staff made me feel at ease
+                during a very stressful time."
+              </p>
+            </div>
+            <div class="test-card reveal" style="transition-delay: 0.2s">
+              <div class="test-head">
+                <div class="avatar" style="background: var(--gold)">RK</div>
+                <div>
+                  <h4 style="font-family: var(--font-body); font-weight: 600">
+                    Rustam K.
+                  </h4>
+                  <span
+                    style="
+                      font-size: 13px;
+                      color: var(--accent);
+                      font-weight: 500;
+                    "
+                    >Orthopedics Patient</span
+                  >
+                </div>
+              </div>
+              <div class="stars">★★★★★</div>
+              <p class="test-quote">
+                "After my sports injury, I thought I wouldn't run again. Thanks
+                to the orthopedics team, I am fully recovered. World-class
+                treatment right here in Tashkent."
+              </p>
+            </div>
+            <div class="test-card reveal" style="transition-delay: 0.3s">
+              <div class="test-head">
+                <div class="avatar" style="background: var(--primary)">MA</div>
+                <div>
+                  <h4 style="font-family: var(--font-body); font-weight: 600">
+                    Malika A.
+                  </h4>
+                  <span
+                    style="
+                      font-size: 13px;
+                      color: var(--accent);
+                      font-weight: 500;
+                    "
+                    >Pediatrics Parent</span
+                  >
+                </div>
+              </div>
+              <div class="stars">★★★★★</div>
+              <p class="test-quote">
+                "Finding a pediatrician you trust is hard. Dr. Khasanova is
+                wonderful with children. The clinic environment is so welcoming
+                that my son isn't afraid of visits anymore."
+              </p>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- ================= PAGE 2: SERVICES ================= -->
+      <section id="services" class="page" style="padding: 0">
+        <div class="page-header">
+          <div id="cross-canvas"></div>
+          <h2 class="reveal">Comprehensive Medical Services</h2>
+          <p class="reveal" style="transition-delay: 0.1s">
+            Our specialists provide world-class care across 12 medical
+            disciplines, utilizing the latest technology and evidence-based
+            protocols.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <!-- Generating the 12 specific cards requested -->
+          <script>
+            const servicesList = [
+              {
+                name: "Cardiology",
+                desc: "Heart disease diagnosis, ECG, echocardiography.",
+                doc: "Dr. Alisher Nazarov",
+                role: "Head of Cardiology",
+                days: "Mon–Sat",
+              },
+              {
+                name: "Neurology",
+                desc: "Brain & nervous system. EEG, MRI analysis.",
+                doc: "Dr. Nilufar Yusupova",
+                role: "Senior Neurologist",
+                days: "Mon–Fri",
+              },
+              {
+                name: "Oncology",
+                desc: "Cancer screening & treatment planning.",
+                doc: "Dr. Timur Rakhimov",
+                role: "Chief Oncologist",
+                days: "Tue–Sat",
+              },
+              {
+                name: "Orthopedics",
+                desc: "Joint replacement, sports injuries.",
+                doc: "Dr. Sardor Mirzaev",
+                role: "Orthopedic Surgeon",
+                days: "Mon–Sat",
+              },
+              {
+                name: "Pediatrics",
+                desc: "Newborn to adolescent comprehensive care.",
+                doc: "Dr. Zulfiya Khasanova",
+                role: "Lead Pediatrician",
+                days: "Everyday",
+              },
+              {
+                name: "Diagnostics",
+                desc: "Full blood panel, MRI, CT, digital X-ray.",
+                doc: "Bobur Toshmatov",
+                role: "Lab Director",
+                days: "24/7",
+              },
+              {
+                name: "Dermatology",
+                desc: "Skin conditions, aesthetic procedures.",
+                doc: "Dr. Kamola Ergasheva",
+                role: "Dermatologist",
+                days: "Mon–Fri",
+              },
+              {
+                name: "Ophthalmology",
+                desc: "Vision correction, glaucoma treatment.",
+                doc: "Dr. Jasur Abdullayev",
+                role: "Ophthalmologist",
+                days: "Wed–Sun",
+              },
+              {
+                name: "Endocrinology",
+                desc: "Diabetes, thyroid, hormonal balance.",
+                doc: "Dr. Feruza Salimova",
+                role: "Endocrinologist",
+                days: "Mon–Sat",
+              },
+              {
+                name: "Gynecology",
+                desc: "Women's health, prenatal care.",
+                doc: "Dr. Maftuna Holiqova",
+                role: "Senior Gynecologist",
+                days: "Mon–Sat",
+              },
+              {
+                name: "Psychiatry",
+                desc: "Mental health, anxiety, CBT therapies.",
+                doc: "Dr. Ulugbek Normatov",
+                role: "Psychiatrist",
+                days: "Tue–Sat",
+              },
+              {
+                name: "Physiotherapy",
+                desc: "Rehabilitation, pain management.",
+                doc: "Dr. Shahlo Baxtiyorova",
+                role: "Physiotherapist",
+                days: "Mon–Fri",
+              },
+            ];
+
+            const genericIcon = `<svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 9h-2V7h-2v5H6v2h2v5h2v-5h2v-2z"/></svg>`;
+
+            document.write(
+              servicesList
+                .map(
+                  (s, i) => `
+                        <div class="service-flip-card reveal" style="transition-delay: ${i * 0.05}s">
+                            <div class="flip-inner">
+                                <div class="flip-front">
+                                    <div class="icon-circle" style="background: ${["rgba(26,107,114,0.1)", "rgba(11,31,58,0.1)", "rgba(201,168,76,0.1)"][i % 3]}">
+                                        ${genericIcon}
+                                    </div>
+                                    <h3>${s.name}</h3>
+                                    <p>${s.desc}</p>
+                                    <span class="service-badge">${s.days}</span>
+                                </div>
+                                <div class="flip-back">
+                                    <div style="font-size: 32px; margin-bottom: 16px;">⚕️</div>
+                                    <h4>${s.doc}</h4>
+                                    <p style="font-family: var(--font-mono); font-size: 13px;">${s.role}</p>
+                                    <button class="btn btn-ghost" style="margin-top:16px; padding: 8px 16px; font-size: 14px;" onclick="navigate('contact')">Book Visit</button>
+                                </div>
+                            </div>
+                        </div>
+                    `,
+                )
+                .join(""),
+            );
+          </script>
+        </div>
+
+        <div class="doctor-strip-container">
+          <h3 class="reveal" style="color: var(--primary); margin-bottom: 8px">
+            Our Leading Specialists
+          </h3>
+          <p class="reveal" style="opacity: 0.7; margin-bottom: 24px">
+            Decades of combined medical expertise at your service.
+          </p>
+          <div class="doctor-strip reveal">
+            <script>
+              const docs = [
+                {
+                  i: "AN",
+                  n: "Dr. Alisher Nazarov",
+                  s: "Cardiology",
+                  e: "15 yrs exp",
+                },
+                {
+                  i: "NY",
+                  n: "Dr. Nilufar Yusupova",
+                  s: "Neurology",
+                  e: "12 yrs exp",
+                },
+                {
+                  i: "ZK",
+                  n: "Dr. Zulfiya Khasanova",
+                  s: "Pediatrics",
+                  e: "20 yrs exp",
+                },
+                {
+                  i: "SM",
+                  n: "Dr. Sardor Mirzaev",
+                  s: "Orthopedics",
+                  e: "18 yrs exp",
+                },
+                {
+                  i: "TR",
+                  n: "Dr. Timur Rakhimov",
+                  s: "Oncology",
+                  e: "22 yrs exp",
+                },
+              ];
+              document.write(
+                docs
+                  .map(
+                    (d) => `
+                            <div class="doctor-card">
+                                <div class="avatar">${d.i}</div>
+                                <h4>${d.n}</h4>
+                                <div class="spec">${d.s}</div>
+                                <div class="exp">${d.e}</div>
+                                <div style="color:var(--gold); font-size:12px;">★★★★★</div>
+                            </div>
+                        `,
+                  )
+                  .join(""),
+              );
+            </script>
+          </div>
+        </div>
+
+        <div class="cta-banner">
+          <h2 class="reveal">
+            Ready to take the first step toward better health?
+          </h2>
+          <button
+            class="btn btn-teal reveal"
+            style="padding: 16px 32px; font-size: 18px"
+            onclick="navigate('contact')"
+          >
+            Book Your Appointment
+          </button>
+        </div>
+      </section>
+
+      <!-- ================= PAGE 3: DASHBOARD ================= -->
+      <section
+        id="dashboard"
+        class="page"
+        style="padding: 0; background: var(--bg-soft)"
+      >
+        <div class="dash-header">
+          <div id="globe-canvas"></div>
+          <h2 class="reveal">Clinic Performance Dashboard</h2>
+          <p class="reveal" style="opacity: 0.9; font-size: 18px">
+            Real-time analytics and transparent medical reporting.
+          </p>
+          <div class="live-badge reveal" style="transition-delay: 0.1s">
+            <div class="live-dot"></div>
+            Live Data · Updated <span id="live-date"></span>
+          </div>
+        </div>
+
+        <div class="kpi-row">
+          <div class="kpi-card reveal">
+            <div class="kpi-label">Total Patients (2025)</div>
+            <div class="kpi-num counter" data-target="14287">0</div>
+            <div class="kpi-trend trend-up">↑ 12% vs last year</div>
+          </div>
+          <div class="kpi-card reveal" style="transition-delay: 0.1s">
+            <div class="kpi-label">Surgeries Completed</div>
+            <div class="kpi-num counter" data-target="1842">0</div>
+            <div class="kpi-trend trend-up">↑ 5% vs last year</div>
+          </div>
+          <div class="kpi-card reveal" style="transition-delay: 0.2s">
+            <div class="kpi-label">Average Wait Time</div>
+            <div class="kpi-num">
+              <span class="counter" data-target="8">0</span> min
+            </div>
+            <div class="kpi-trend trend-up">↓ 2 min improvement</div>
+          </div>
+          <div class="kpi-card reveal" style="transition-delay: 0.3s">
+            <div class="kpi-label">Patient Satisfaction</div>
+            <div class="kpi-num">
+              <span class="counter" data-target="98.6">0</span>%
+            </div>
+            <div class="kpi-trend trend-up">↑ 0.5% vs last quarter</div>
+          </div>
+        </div>
+
+        <div class="dash-grid">
+          <div class="charts-container">
+            <div class="chart-card reveal">
+              <div class="chart-wrapper"><canvas id="chart1"></canvas></div>
+            </div>
+            <div class="chart-card reveal" style="transition-delay: 0.1s">
+              <div class="chart-wrapper"><canvas id="chart2"></canvas></div>
+            </div>
+            <div class="chart-card reveal" style="transition-delay: 0.2s">
+              <div class="chart-wrapper"><canvas id="chart3"></canvas></div>
+            </div>
+            <div class="chart-card reveal" style="transition-delay: 0.3s">
+              <div class="chart-wrapper"><canvas id="chart4"></canvas></div>
+            </div>
+          </div>
+
+          <div class="side-panel">
+            <div
+              class="activity-feed-card reveal"
+              style="transition-delay: 0.4s"
+            >
+              <h3>Live Activity Feed</h3>
+              <div class="activity-feed" id="activityFeed">
+                <!-- Seeded initially -->
+                <div class="feed-item">
+                  <div class="feed-dot" style="background: var(--accent)"></div>
+                  <div class="feed-content">
+                    <p>Dr. Nazarov completed ECG for patient #4821</p>
+                    <span class="feed-time">2 min ago</span>
+                  </div>
+                </div>
+                <div class="feed-item">
+                  <div class="feed-dot" style="background: var(--gold)"></div>
+                  <div class="feed-content">
+                    <p>New appointment booked: Orthopedics</p>
+                    <span class="feed-time">5 min ago</span>
+                  </div>
+                </div>
+                <div class="feed-item">
+                  <div
+                    class="feed-dot"
+                    style="background: var(--primary)"
+                  ></div>
+                  <div class="feed-content">
+                    <p>Lab results sent to patient #3902</p>
+                    <span class="feed-time">11 min ago</span>
+                  </div>
+                </div>
+                <div class="feed-item">
+                  <div class="feed-dot" style="background: #4caf50"></div>
+                  <div class="feed-content">
+                    <p>Pharmacy refill processed</p>
+                    <span class="feed-time">14 min ago</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tips-widget reveal" style="transition-delay: 0.5s">
+              <h4>Ancient Wisdom</h4>
+              <div class="health-tip-text" id="healthTip">
+                "The body's natural state is health. Medicine's role is to
+                restore it." — Ibn Sina
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= PAGE 4: CONTACT ================= -->
+      <section id="contact" class="page" style="padding: 0">
+        <div class="contact-header">
+          <div id="steth-canvas"></div>
+          <h2 class="reveal">Get in Touch</h2>
+          <p class="reveal" style="opacity: 0.9; font-size: 18px">
+            We are here for you. Schedule an appointment or reach out with any
+            questions.
+          </p>
+        </div>
+
+        <div class="contact-info reveal">
+          <div class="info-col">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"
+              />
+            </svg>
+            <h4>Location</h4>
+            <p>
+              12 Ibn Sina Street<br />Mirzo-Ulugbek District<br />Tashkent
+              100094, Uzbekistan
+            </p>
+          </div>
+          <div
+            class="info-col"
+            style="border-left: 1px solid #eee; border-right: 1px solid #eee"
+          >
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"
+              />
+            </svg>
+            <h4>Contact & Hours</h4>
+            <p>
+              +998 71 234 5678<br />Mon–Sat: 8:00–20:00<br />Sun: Emergency only
+            </p>
+          </div>
+          <div class="info-col">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"
+              />
+            </svg>
+            <h4>Digital Connect</h4>
+            <p>
+              info@avicennaclinic.uz<br />@avicenna_clinic_uz<br />Telegram:
+              @avicenna_support
+            </p>
+          </div>
+        </div>
+
+        <div class="contact-grid">
+          <div class="form-card reveal">
+            <h3>Schedule Your Visit</h3>
+            <form id="bookingForm">
+              <div class="form-group">
+                <label>Full Name</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  required
+                  placeholder="John Doe"
+                />
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Phone Number</label>
+                  <input
+                    type="tel"
+                    class="form-control"
+                    required
+                    placeholder="+998 XX XXX XX XX"
+                  />
+                </div>
+                <div class="form-group">
+                  <label>Email Address</label>
+                  <input
+                    type="email"
+                    class="form-control"
+                    required
+                    placeholder="john@example.com"
+                  />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Department</label>
+                  <select class="form-control" required>
+                    <option value="">Select Service...</option>
+                    <option>Cardiology</option>
+                    <option>Neurology</option>
+                    <option>Oncology</option>
+                    <option>Orthopedics</option>
+                    <option>Pediatrics</option>
+                    <option>Diagnostics & Lab</option>
+                    <option>Dermatology</option>
+                    <option>Ophthalmology</option>
+                    <option>Endocrinology</option>
+                    <option>Gynecology</option>
+                    <option>Psychiatry</option>
+                    <option>Physiotherapy</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Preferred Date</label>
+                  <input type="date" class="form-control" required />
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Preferred Time</label>
+                <select class="form-control" required>
+                  <option value="">Select Time...</option>
+                  <option>08:00 - 10:00</option>
+                  <option>10:00 - 12:00</option>
+                  <option>12:00 - 14:00</option>
+                  <option>14:00 - 16:00</option>
+                  <option>16:00 - 18:00</option>
+                  <option>18:00 - 20:00</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Insurance Provider (Optional)</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  placeholder="e.g. Bupa, Allianz"
+                />
+              </div>
+              <div class="form-group">
+                <label>Message / Symptoms</label>
+                <textarea
+                  class="form-control"
+                  placeholder="Briefly describe your reason for visit..."
+                ></textarea>
+              </div>
+              <button type="submit" class="btn btn-teal btn-full">
+                Confirm Appointment
+              </button>
+            </form>
+          </div>
+
+          <div class="reveal" style="transition-delay: 0.2s; height: 100%">
+            <div class="map-placeholder">
+              <div class="map-pin">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"
+                  />
+                </svg>
+              </div>
+              <h3 style="font-family: var(--font-head); letter-spacing: 2px">
+                AVICENNA PRIVATE CLINIC
+              </h3>
+              <p
+                style="
+                  font-family: var(--font-mono);
+                  opacity: 0.8;
+                  margin-bottom: 24px;
+                "
+              >
+                Tashkent, Uzbekistan
+              </p>
+              <a
+                href="https://maps.google.com/?q=Tashkent+Uzbekistan"
+                target="_blank"
+                class="map-link"
+                >Click to open in Google Maps</a
+              >
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-section">
+          <div class="faq-container reveal">
+            <h2 style="color: var(--primary)">Frequently Asked Questions</h2>
+
+            <div class="faq-item">
+              <div class="faq-q">
+                Do I need a referral to see a specialist?
+                <span class="icon">+</span>
+              </div>
+              <div class="faq-a">
+                No, you do not need a referral to book a consultation with any
+                of our specialists. However, if you are using specific health
+                insurance, they might require one for coverage purposes.
+              </div>
+            </div>
+            <div class="faq-item">
+              <div class="faq-q">
+                Does AVICENNA accept international health insurance?
+                <span class="icon">+</span>
+              </div>
+              <div class="faq-a">
+                Yes, we partner with major international insurance providers
+                including Bupa, Allianz, and Cigna. Please bring your insurance
+                card and ID to your first appointment.
+              </div>
+            </div>
+            <div class="faq-item">
+              <div class="faq-q">
+                How early should I arrive for my appointment?
+                <span class="icon">+</span>
+              </div>
+              <div class="faq-a">
+                We recommend arriving 15 minutes before your scheduled
+                appointment to complete any necessary registration forms and
+                vital checks without rushing.
+              </div>
+            </div>
+            <div class="faq-item">
+              <div class="faq-q">
+                Are emergency consultations available on weekends?
+                <span class="icon">+</span>
+              </div>
+              <div class="faq-a">
+                Yes, our emergency department operates 24/7, including Sundays
+                and public holidays. A standby specialist team is always
+                available for critical care.
+              </div>
+            </div>
+            <div class="faq-item">
+              <div class="faq-q">
+                Can I get my test results online? <span class="icon">+</span>
+              </div>
+              <div class="faq-a">
+                Absolutely. All patients receive access to our secure online
+                portal where laboratory and imaging results are uploaded
+                immediately upon completion.
+              </div>
+            </div>
+            <div class="faq-item">
+              <div class="faq-q">
+                What languages do your doctors speak?
+                <span class="icon">+</span>
+              </div>
+              <div class="faq-a">
+                Our medical staff is multilingual. Consultations can be
+                conducted in Uzbek, Russian, and English. Translators for other
+                languages can be arranged with prior notice.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="emergency-strip">
+          <h2>🚨 Medical Emergency? Call our 24/7 Hotline</h2>
+          <div class="pulse-text">+998 71 234 9999</div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="logo">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M13 2H11V8L5.5 4.8L4.5 6.5L10 9.7V11H4V13H10V14.3L4.5 17.5L5.5 19.2L11 16V22H13V16L18.5 19.2L19.5 17.5L14 14.3V13H20V11H14V9.7L19.5 6.5L18.5 4.8L13 8V2Z"
+              />
+            </svg>
+            AVICENNA
+          </div>
+          <p class="desc">
+            Combining ancient medical wisdom with cutting-edge technology to
+            provide unparalleled healthcare in the heart of Central Asia.
+          </p>
+          <div class="social-links">
+            <a href="#">Fb</a><a href="#">Ig</a><a href="#">Tg</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a onclick="navigate('home')">Home</a></li>
+            <li><a onclick="navigate('services')">All Services</a></li>
+            <li><a onclick="navigate('dashboard')">Live Dashboard</a></li>
+            <li><a onclick="navigate('contact')">Patient Portal</a></li>
+            <li><a onclick="navigate('contact')">Careers</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact Info</h4>
+          <ul>
+            <li>📞 +998 71 234 5678</li>
+            <li>✉️ info@avicennaclinic.uz</li>
+            <li>📍 12 Ibn Sina St, Tashkent</li>
+            <li>🕒 Mon–Sat: 08:00 - 20:00</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2025 AVICENNA Private Clinic. All rights reserved.
+      </div>
+    </footer>
+
+    <button id="btn-top" onclick="window.scrollTo(0, 0)">↑</button>
+
+    <div class="cookie-banner" id="cookieBanner">
+      <span class="cookie-text"
+        >We use cookies to improve your experience and analyze site traffic. By
+        continuing, you agree to our privacy policy.</span
+      >
+      <button
+        class="btn btn-teal"
+        style="padding: 8px 16px"
+        onclick="
+          document.getElementById('cookieBanner').classList.add('hidden')
+        "
+      >
+        Accept
+      </button>
+    </div>
+
+    <div class="toast" id="toast">
+      <span style="font-size: 20px">✓</span>
+      <span>Appointment request sent! We will call you within 30 minutes.</span>
+    </div>
+
+    <!-- Application Logic -->
+    <script>
+      // 1. Loader & Date
+      window.addEventListener("load", () => {
+        document.getElementById("live-date").innerText =
+          new Date().toLocaleDateString();
+        setTimeout(() => {
+          const loader = document.getElementById("loader");
+          loader.style.opacity = "0";
+          setTimeout(() => (loader.style.display = "none"), 500);
+        }, 1500);
+      });
+
+      // 2. Navigation
+      const pages = ["home", "services", "dashboard", "contact"];
+      function navigate(pageId) {
+        document
+          .querySelectorAll(".page")
+          .forEach((p) => p.classList.remove("active"));
+        document
+          .querySelectorAll(".nav-link")
+          .forEach((l) => l.classList.remove("active"));
+
+        const targetPage = document.getElementById(pageId);
+        if (targetPage) targetPage.classList.add("active");
+
+        const link = document.querySelector(
+          `.nav-link[onclick="navigate('${pageId}')"]`,
+        );
+        if (link) link.classList.add("active");
+
+        window.scrollTo(0, 0);
+        document.querySelector(".nav-links").classList.remove("show");
+
+        // Trigger counters if dashboard
+        if (pageId === "dashboard") animateKPIs();
+      }
+
+      function toggleMobileNav() {
+        document.getElementById("nav-links").classList.toggle("show");
+      }
+
+      // 3. Scroll effects (To Top & Header background)
+      window.addEventListener("scroll", () => {
+        const btn = document.getElementById("btn-top");
+        if (window.scrollY > 400) btn.style.display = "flex";
+        else btn.style.display = "none";
+      });
+
+      // 4. Scroll Reveals
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add("active");
+            }
+          });
+        },
+        { threshold: 0.1 },
+      );
+      document
+        .querySelectorAll(".reveal")
+        .forEach((el) => observer.observe(el));
+
+      // 5. FAQ Accordion
+      document.querySelectorAll(".faq-item").forEach((item) => {
+        item.querySelector(".faq-q").addEventListener("click", () => {
+          const isActive = item.classList.contains("active");
+          document
+            .querySelectorAll(".faq-item")
+            .forEach((i) => i.classList.remove("active"));
+          if (!isActive) item.classList.add("active");
+        });
+      });
+
+      // 6. Form Submission Toast
+      document.getElementById("bookingForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const toast = document.getElementById("toast");
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 4000);
+        e.target.reset();
+      });
+
+      // 7. Three.js Initializations
+      function initThreeHome() {
+        const canvas = document.getElementById("hero-canvas");
+        if (!canvas) return;
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(
+          50,
+          canvas.clientWidth / canvas.clientHeight,
+          0.1,
+          1000,
+        );
+        const renderer = new THREE.WebGLRenderer({
+          alpha: true,
+          antialias: true,
+        });
+        renderer.setSize(canvas.clientWidth, canvas.clientHeight);
+        canvas.appendChild(renderer.domElement);
+
+        const points1 = [],
+          points2 = [];
+        for (let i = 0; i <= 100; i++) {
+          const t = i / 100;
+          const angle = t * Math.PI * 10;
+          const y = (t - 0.5) * 20;
+          points1.push(
+            new THREE.Vector3(Math.cos(angle) * 2, y, Math.sin(angle) * 2),
+          );
+          points2.push(
+            new THREE.Vector3(
+              Math.cos(angle + Math.PI) * 2,
+              y,
+              Math.sin(angle + Math.PI) * 2,
+            ),
+          );
+        }
+        const mat1 = new THREE.MeshBasicMaterial({ color: 0x1a6b72 });
+        const mat2 = new THREE.MeshBasicMaterial({ color: 0xc9a84c });
+        const curve1 = new THREE.CatmullRomCurve3(points1);
+        const curve2 = new THREE.CatmullRomCurve3(points2);
+        const group = new THREE.Group();
+        group.add(
+          new THREE.Mesh(
+            new THREE.TubeGeometry(curve1, 100, 0.25, 8, false),
+            mat1,
+          ),
+        );
+        group.add(
+          new THREE.Mesh(
+            new THREE.TubeGeometry(curve2, 100, 0.25, 8, false),
+            mat2,
+          ),
+        );
+        scene.add(group);
+
+        camera.position.z = 25;
+
+        function animate() {
+          requestAnimationFrame(animate);
+          group.rotation.y += 0.005;
+          renderer.render(scene, camera);
+        }
+        animate();
+
+        // Handle Resize
+        window.addEventListener("resize", () => {
+          if (canvas.clientWidth === 0) return;
+          camera.aspect = canvas.clientWidth / canvas.clientHeight;
+          camera.updateProjectionMatrix();
+          renderer.setSize(canvas.clientWidth, canvas.clientHeight);
+        });
+      }
+
+      function initThreeServices() {
+        const canvas = document.getElementById("cross-canvas");
+        if (!canvas) return;
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(50, 1, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({
+          alpha: true,
+          antialias: true,
+        });
+        renderer.setSize(300, 300);
+        canvas.appendChild(renderer.domElement);
+
+        const mat = new THREE.MeshLambertMaterial({
+          color: 0x1a6b72,
+          emissive: 0x1a6b72,
+          emissiveIntensity: 0.4,
+        });
+        const group = new THREE.Group();
+        group.add(new THREE.Mesh(new THREE.BoxGeometry(1, 4, 1), mat));
+        group.add(new THREE.Mesh(new THREE.BoxGeometry(4, 1, 1), mat));
+        scene.add(group);
+
+        const light = new THREE.PointLight(0xffffff, 1, 100);
+        light.position.set(5, 5, 5);
+        scene.add(light);
+        scene.add(new THREE.AmbientLight(0x404040));
+
+        camera.position.z = 8;
+        let time = 0;
+        function animate() {
+          requestAnimationFrame(animate);
+          time += 0.03;
+          group.rotation.y += 0.01;
+          group.rotation.x = Math.sin(time) * 0.2;
+          group.position.y = Math.sin(time * 1.5) * 0.5;
+          renderer.render(scene, camera);
+        }
+        animate();
+      }
+
+      function initThreeDashboard() {
+        const canvas = document.getElementById("globe-canvas");
+        if (!canvas) return;
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(50, 1, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({
+          alpha: true,
+          antialias: true,
+        });
+        renderer.setSize(250, 250);
+        canvas.appendChild(renderer.domElement);
+
+        const sphere = new THREE.Mesh(
+          new THREE.SphereGeometry(3, 16, 16),
+          new THREE.MeshBasicMaterial({
+            color: 0x1a6b72,
+            wireframe: true,
+            transparent: true,
+            opacity: 0.8,
+          }),
+        );
+        scene.add(sphere);
+
+        const ring = new THREE.Group();
+        for (let i = 0; i < 6; i++) {
+          const dot = new THREE.Mesh(
+            new THREE.SphereGeometry(0.15, 8, 8),
+            new THREE.MeshBasicMaterial({ color: 0xc9a84c }),
+          );
+          const angle = (i / 6) * Math.PI * 2;
+          dot.position.set(
+            Math.cos(angle) * 3.5,
+            Math.sin(angle) * 1.5,
+            Math.sin(angle) * 3.5,
+          );
+          ring.add(dot);
+        }
+        scene.add(ring);
+
+        camera.position.z = 9;
+        function animate() {
+          requestAnimationFrame(animate);
+          sphere.rotation.y += 0.005;
+          sphere.rotation.x += 0.002;
+          ring.rotation.y -= 0.008;
+          ring.rotation.z = 0.2;
+          renderer.render(scene, camera);
+        }
+        animate();
+      }
+
+      function initThreeContact() {
+        const canvas = document.getElementById("steth-canvas");
+        if (!canvas) return;
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(50, 1, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({
+          alpha: true,
+          antialias: true,
+        });
+        renderer.setSize(350, 350);
+        canvas.appendChild(renderer.domElement);
+
+        const group = new THREE.Group();
+        const matNavy = new THREE.MeshLambertMaterial({ color: 0x0b1f3a });
+        const matTeal = new THREE.MeshLambertMaterial({ color: 0x1a6b72 });
+
+        const torus = new THREE.Mesh(
+          new THREE.TorusGeometry(2, 0.15, 16, 50),
+          matNavy,
+        );
+        torus.position.y = 1.5;
+        group.add(torus);
+
+        const cyl = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.15, 0.15, 3),
+          matNavy,
+        );
+        cyl.position.y = -0.5;
+        group.add(cyl);
+
+        const chest = new THREE.Mesh(
+          new THREE.SphereGeometry(0.6, 32, 32),
+          matTeal,
+        );
+        chest.position.y = -2;
+        group.add(chest);
+
+        scene.add(group);
+
+        const light = new THREE.PointLight(0xffffff, 1, 100);
+        light.position.set(5, 5, 5);
+        scene.add(light);
+        scene.add(new THREE.AmbientLight(0xffffff, 0.6));
+
+        camera.position.z = 10;
+        let time = 0;
+        function animate() {
+          requestAnimationFrame(animate);
+          time += 0.02;
+          group.rotation.y += 0.01;
+          group.rotation.z = Math.sin(time * 0.5) * 0.1;
+          group.position.y = Math.sin(time) * 0.5;
+          renderer.render(scene, camera);
+        }
+        animate();
+      }
+
+      // 8. Particles Background
+      function initParticles() {
+        const pCanvas = document.getElementById("particles-canvas");
+        if (!pCanvas) return;
+        const ctx = pCanvas.getContext("2d");
+        pCanvas.width = pCanvas.parentElement.clientWidth;
+        pCanvas.height = pCanvas.parentElement.clientHeight;
+
+        const particles = [];
+        for (let i = 0; i < 40; i++) {
+          particles.push({
+            x: Math.random() * pCanvas.width,
+            y: Math.random() * pCanvas.height,
+            r: Math.random() * 2 + 0.5,
+            vy: Math.random() * -0.5 - 0.1,
+          });
+        }
+        function drawP() {
+          ctx.clearRect(0, 0, pCanvas.width, pCanvas.height);
+          ctx.fillStyle = "rgba(255,255,255,0.6)";
+          particles.forEach((p) => {
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fill();
+            p.y += p.vy;
+            if (p.y < -10) {
+              p.y = pCanvas.height + 10;
+              p.x = Math.random() * pCanvas.width;
+            }
+          });
+          requestAnimationFrame(drawP);
+        }
+        drawP();
+
+        window.addEventListener("resize", () => {
+          pCanvas.width = pCanvas.parentElement.clientWidth;
+          pCanvas.height = pCanvas.parentElement.clientHeight;
+        });
+      }
+
+      // 9. Chart.js Initializations
+      function initCharts() {
+        Chart.defaults.font.family = "'Inter', sans-serif";
+        Chart.defaults.color = "#0B1F3A";
+
+        const c1 = document.getElementById("chart1");
+        if (c1)
+          new Chart(c1, {
+            type: "bar",
+            data: {
+              labels: [
+                "Jan",
+                "Feb",
+                "Mar",
+                "Apr",
+                "May",
+                "Jun",
+                "Jul",
+                "Aug",
+                "Sep",
+                "Oct",
+                "Nov",
+                "Dec",
+              ],
+              datasets: [
+                {
+                  label: "Patients",
+                  data: [
+                    820, 910, 1050, 980, 1120, 1340, 1290, 1410, 1380, 1200,
+                    1100, 1087,
+                  ],
+                  backgroundColor: "#1A6B72",
+                  borderRadius: 4,
+                },
+              ],
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: {
+                title: { display: true, text: "Monthly Patient Visits — 2025" },
+                legend: { display: false },
+              },
+            },
+          });
+
+        const c2 = document.getElementById("chart2");
+        if (c2)
+          new Chart(c2, {
+            type: "doughnut",
+            data: {
+              labels: [
+                "Cardiology",
+                "Orthopedics",
+                "Pediatrics",
+                "Neurology",
+                "Diagnostics",
+                "Oncology",
+                "Other",
+              ],
+              datasets: [
+                {
+                  data: [22, 18, 15, 12, 14, 9, 10],
+                  backgroundColor: [
+                    "#0B1F3A",
+                    "#1A6B72",
+                    "#C9A84C",
+                    "#4A90E2",
+                    "#A9A9A9",
+                    "#E63946",
+                    "#F0F4F8",
+                  ],
+                  borderWidth: 2,
+                },
+              ],
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: {
+                title: {
+                  display: true,
+                  text: "Patient Distribution by Department",
+                },
+              },
+              cutout: "60%",
+            },
+          });
+
+        const c3 = document.getElementById("chart3");
+        if (c3)
+          new Chart(c3, {
+            type: "line",
+            data: {
+              labels: [
+                "Q1 22",
+                "Q2 22",
+                "Q3 22",
+                "Q4 22",
+                "Q1 23",
+                "Q2 23",
+                "Q3 23",
+                "Q4 23",
+                "Q1 24",
+                "Q2 24",
+                "Q3 24",
+                "Q4 24",
+                "Q1 25",
+                "Q2 25",
+                "Q3 25",
+                "Q4 25",
+              ],
+              datasets: [
+                {
+                  label: "Satisfaction Score",
+                  data: [
+                    88.2, 89.5, 91.0, 92.3, 93.1, 94.4, 95.0, 96.2, 96.8, 97.5,
+                    98.1, 98.6, 98.4, 98.7, 98.5, 98.6,
+                  ],
+                  borderColor: "#C9A84C",
+                  backgroundColor: "rgba(201,168,76,0.15)",
+                  fill: true,
+                  tension: 0.4,
+                  borderWidth: 3,
+                  pointRadius: 0,
+                },
+              ],
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: {
+                title: {
+                  display: true,
+                  text: "Patient Satisfaction Trend (2022–2025)",
+                },
+                legend: { display: false },
+              },
+            },
+          });
+
+        const c4 = document.getElementById("chart4");
+        if (c4)
+          new Chart(c4, {
+            type: "bar",
+            data: {
+              labels: ["0–17", "18–34", "35–54", "55–74", "75+"],
+              datasets: [
+                {
+                  label: "Patients",
+                  data: [1820, 3240, 4180, 3290, 1757],
+                  backgroundColor: [
+                    "#4A90E2",
+                    "#1A6B72",
+                    "#0B1F3A",
+                    "#C9A84C",
+                    "#A9A9A9",
+                  ],
+                  borderRadius: 4,
+                },
+              ],
+            },
+            options: {
+              indexAxis: "y",
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: {
+                title: { display: true, text: "Patient Age Demographics" },
+                legend: { display: false },
+              },
+            },
+          });
+      }
+
+      // 10. Number Animation
+      let kpiAnimated = false;
+      function animateKPIs() {
+        if (kpiAnimated) return;
+        kpiAnimated = true;
+        document.querySelectorAll(".counter").forEach((el) => {
+          const target = +el.getAttribute("data-target");
+          const isFloat = target % 1 !== 0;
+          let start = 0;
+          const duration = 2000;
+          let startTimestamp = null;
+          const step = (timestamp) => {
+            if (!startTimestamp) startTimestamp = timestamp;
+            const progress = Math.min(
+              (timestamp - startTimestamp) / duration,
+              1,
+            );
+            const current = progress * target;
+            el.innerText = isFloat
+              ? current.toFixed(1)
+              : Math.floor(current).toLocaleString();
+            if (progress < 1) window.requestAnimationFrame(step);
+            else
+              el.innerText = isFloat
+                ? target.toFixed(1)
+                : target.toLocaleString();
+          };
+          window.requestAnimationFrame(step);
+        });
+      }
+
+      // 11. Live Activity Feed
+      function initActivityFeed() {
+        const feedTemplates = [
+          "Dr. Nazarov completed ECG for patient #[ID]",
+          "New appointment booked: Orthopedics",
+          "Lab results sent to patient #[ID]",
+          "Pharmacy refill processed",
+          "Dr. Yusupova updated MRI analysis",
+          "Patient #[ID] discharged from Cardiology",
+          "Emergency consultation requested in Pediatrics",
+          "Dr. Rakhimov started Oncology consultation",
+          "Patient satisfaction survey completed (5 stars)",
+        ];
+        const colors = [
+          "var(--accent)",
+          "var(--gold)",
+          "var(--primary)",
+          "#4CAF50",
+          "#E63946",
+        ];
+
+        setInterval(() => {
+          const feed = document.getElementById("activityFeed");
+          if (!feed) return;
+          const temp =
+            feedTemplates[Math.floor(Math.random() * feedTemplates.length)];
+          const text = temp.replace(
+            "[ID]",
+            Math.floor(1000 + Math.random() * 8000),
+          );
+          const color = colors[Math.floor(Math.random() * colors.length)];
+
+          const item = document.createElement("div");
+          item.className = "feed-item";
+          item.innerHTML = `<div class="feed-dot" style="background:${color};"></div><div class="feed-content"><p>${text}</p><span class="feed-time">Just now</span></div>`;
+
+          feed.prepend(item);
+          if (feed.children.length > 15) feed.removeChild(feed.lastChild);
+
+          // Update "Just now" to "x min ago" for older items ideally, but simplified for effect
+        }, 8000);
+      }
+
+      // 12. Health Tips Rotation
+      function initTips() {
+        const tips = [
+          "The body's natural state is health. Medicine's role is to restore it.",
+          "Prevention is better than cure, and diet is the first medicine.",
+          "Ignorance is the greatest sickness of the soul.",
+          "A calm mind brings a healthy body.",
+          "Movement is the essence of life and healing.",
+        ];
+        let index = 0;
+        setInterval(() => {
+          const el = document.getElementById("healthTip");
+          if (!el) return;
+          el.style.opacity = 0;
+          setTimeout(() => {
+            index = (index + 1) % tips.length;
+            el.innerText = `"${tips[index]}" — Ibn Sina`;
+            el.style.opacity = 1;
+          }, 500);
+        }, 5000);
+      }
+
+      // Boot Everything
+      initThreeHome();
+      initThreeServices();
+      initThreeDashboard();
+      initThreeContact();
+      initParticles();
+      initCharts();
+      initActivityFeed();
+      initTips();
+    </script>
+  </body>
+</html>
